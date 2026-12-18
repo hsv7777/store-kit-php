@@ -181,7 +181,8 @@ réussit si le reste est branché.
 
 Le module est éprouvé dans le dépôt de KrossKomm : `php tests/run.php` y rejoue des cas de test produits par
 le code serveur de KrossKomm (toutes les clés y sont factices). Deux cas ne se jouent que sous un
-compte précis : lancer la suite une fois en administrateur et une fois en compte ordinaire.
+compte précis : lancer la suite une fois en administrateur et une fois en compte ordinaire —
+`tests/run-all-accounts.sh` fait les deux, en PHP 8.1 et 8.3, et la CI du dépôt le lance.
 Un cas qui ne peut pas tourner est affiché « sauté », jamais compté réussi. Ces tests ne sont pas
 livrés avec le module.
 

@@ -65,12 +65,16 @@ final class FileReplayStore implements ReplayStore
     public function claim(string $commandId): array
     {
         // Vieilles réponses, et sondes de propriétaire qu'un effacement manqué aurait laissées
-        // (Windows : un antivirus peut tenir le fichier ouvert un instant).
-        $leftovers = array_merge(
-            glob($this->directory . '/*.json') ?: [],
-            glob($this->directory . '/.proprietaire-*') ?: [],
-        );
-        foreach ($leftovers as $old) {
+        // (Windows : un antivirus peut tenir le fichier ouvert un instant). Le dossier est lu par
+        // `scandir`, jamais par `glob` : `glob` lit `[`, `*` ou `?` du chemin comme un motif, et un
+        // dossier nommé `site[1]` ne serait alors jamais nettoyé (I-4). Seuls les fichiers que le
+        // module crée lui-même sont retirés : une réponse `<empreinte sha256>.json`, ou une sonde
+        // `.proprietaire-…` ; tout autre fichier du dossier est laissé en place (J-3).
+        foreach (@scandir($this->directory) ?: [] as $name) {
+            if (preg_match('/^[0-9a-f]{64}\.json$/D', $name) !== 1 && !str_starts_with($name, '.proprietaire-')) {
+                continue;
+            }
+            $old = $this->directory . '/' . $name;
             $modified = @filemtime($old);
             if ($modified !== false && $modified < time() - self::MEMORY_SECONDS) {
                 @unlink($old);
