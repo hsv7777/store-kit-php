@@ -1,0 +1,24 @@
+{
+  "name": "krosskomm/store-kit",
+  "description": "Relier un site sur mesure à KrossKomm : vérifier les demandes signées, exécuter les codes promo, envoyer les ventes sans donnée de client.",
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-json": "*",
+    "ext-sodium": "*"
+  },
+  "suggest": {
+    "ext-curl": "Envoi des ventes par cURL (sinon, les flux de PHP sont utilisés)."
+  },
+  "autoload": {
+    "psr-4": {
+      "KrossKomm\\StoreKit\\": "src/"
+    }
+  },
+  "archive": {
+    "exclude": [
+      "/tests"
+    ]
+  }
+}
